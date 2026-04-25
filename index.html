@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapter 18 | The Deployment</title>
+    <style>
+        :root {
+            --glow: #00ffcc; /* The core cyberpunk green */
+            --bg: #050505;
+            --text-main: #fff;
+            --text-secondary: #e0e0e0;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--bg);
+            color: var(--text-main);
+            font-family: 'Consolas', 'Monaco', monospace;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        #matrix {
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1;
+            opacity: 0.15;
+        }
+
+        .main-frame {
+            position: relative;
+            z-index: 10;
+            background: rgba(10, 10, 10, 0.85);
+            border: 1px solid var(--glow);
+            padding: 40px;
+            border-radius: 4px;
+            box-shadow: 0 0 20px rgba(0, 255, 204, 0.2);
+            max-width: 600px;
+            width: 85%;
+            text-align: center; /* Centering the headers */
+        }
+
+        .sys-notif {
+            color: var(--glow);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+
+        /* NEW CONTENT: Happy Birthday Banner */
+        .bday-banner {
+            color: var(--text-main);
+            font-size: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            margin: 0 0 10px 0;
+            opacity: 0.8;
+        }
+
+        h1 {
+            font-size: 4rem;
+            margin: 0;
+            color: var(--glow);
+            text-shadow: 0 0 10px var(--glow);
+            animation: textGlow 2s ease-in-out infinite alternate;
+        }
+
+        hr {
+            border: 0;
+            border-top: 1px solid #333;
+            margin: 20px 0;
+        }
+
+        /* The Typing Message */
+        #typing-text {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            min-height: 80px;
+            color: var(--text-secondary);
+            text-align: left; /* Message itself stays left-aligned */
+            margin-bottom: 10px;
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 10px;
+            height: 1.2rem;
+            background: var(--glow);
+            animation: blink 0.7s infinite;
+            vertical-align: middle;
+        }
+
+        @keyframes blink { 50% { opacity: 0; } }
+        
+        @keyframes textGlow {
+            from { text-shadow: 0 0 5px #00ffcc88; }
+            to { text-shadow: 0 0 20px var(--glow); }
+        }
+
+        .system-log {
+            margin-top: 30px;
+            font-size: 0.75rem;
+            color: #555;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-align: left;
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="matrix"></canvas>
+
+    <div class="main-frame">
+        <div class="sys-notif">> Deployment successful. version 18.0.0</div>
+        
+        <div class="bday-banner">Happy Birthday</div>
+        <h1>LEVEL 18</h1>
+        
+        <hr>
+        
+        <span id="typing-text"></span><span class="cursor"></span>
+
+        <div class="system-log">
+            Status: Connection Permanent <br>
+            Encryption: BestFriend_v2.0 <br>
+            Locating: Future Success... FOUND
+        </div>
+    </div>
+
+    <script>
+        // --- Matrix Effect Script ---
+        const canvas = document.getElementById('matrix');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        const letters = "1010101018"; // A few '18's in the background
+        const fontSize = 16;
+        const columns = canvas.width / fontSize;
+        const drops = Array(Math.floor(columns)).fill(1);
+
+        function drawMatrix() {
+            ctx.fillStyle = "rgba(0, 0, 0, 0.05)";
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = "#00ffcc"; // The classic green
+            ctx.font = fontSize + "px monospace";
+            drops.forEach((y, i) => {
+                const text = letters.charAt(Math.floor(Math.random() * letters.length));
+                ctx.fillText(text, i * fontSize, y * fontSize);
+                if (y * fontSize > canvas.height && Math.random() > 0.975) drops[i] = 0;
+                drops[i]++;
+            });
+        }
+        setInterval(drawMatrix, 50);
+
+        // --- Typing Effect Script ---
+        const message = "I hope you succeed farther than me in life and we shall remain friends forever.";
+        let i = 0;
+        const typingSpeed = 50; // Milliseconds per character
+
+        function type() {
+            if (i < message.length) {
+                // Using textContent to prevent HTML injection, just being safe
+                document.getElementById("typing-text").textContent += message.charAt(i);
+                i++;
+                setTimeout(type, typingSpeed);
+            }
+        }
+        
+        // Start the typing effect when the window loads
+        window.onload = type;
+        
+        // Fix canvas scaling if the window is resized
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+    </script>
+</body>
+</html>
